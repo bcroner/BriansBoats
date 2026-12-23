@@ -130,12 +130,14 @@
   "landing_available_m": 1700.0,
   "wingtip_to_house_m": 79.305
  },
- "blast": {
-  "pad_to_house_m": 930.0,
-  "max_TNT_eq_t": 107.26373035258182,
-  "max_LOX_LH2_t": 766.1695025184415,
-  "open_air_distance_m": 1121.4906465579018,
-  "open_decks_clear_aft_of_x_m": 1231.4906465579018
+ "barge": {
+  "displacement_t": 66420.0,
+  "GM_m": 117.5,
+  "TNT_eq_t": 107.24,
+  "public_distance_m": 929.9296028355066,
+  "open_air_distance_m": 1121.4644125948141,
+  "standoff_m": 5000.0,
+  "standoff_over_open_air": 4.4584562326245685
  },
  "energy": {
   "service_electric_MW": 282.0605810731783,

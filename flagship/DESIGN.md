@@ -22,12 +22,13 @@ class society or flag state, and nothing here is fit to build from.
 ## Layout
 
 - **Runway**, 1,940 x 45 m, along the port side. The G700 needs 1,827 m at maximum weight in still air.
-- **Launch pad**, aft on the starboard side.
-- **Residence**, starboard, starting 930 m forward of the pad.
+- **Open guest deck**, aft on the starboard side.
+- **Residence**, starboard, from 1,040 m to 1,700 m forward of the stern.
+- **Launch barge**, a separate uncrewed vessel (below).
 - **Helipad**, starboard bow.
 - **Below deck:** hangar, stern marina, machinery, LNG, water ballast.
 
-Only one of runway, pad and helipad operates at a time. The 3D model is the reference for later detail.
+Only one of runway and helipad operates at a time, and neither during a launch. The 3D model is the reference for later detail.
 
 ## What the numbers say
 
@@ -42,11 +43,11 @@ Only one of runway, pad and helipad operates at a time. The 3D model is the refe
    ship speed the margin is about 177 m, counting only half the wind. Landings start 120 m in from the stern.
    The arrestor bed's stopping distance has not been calculated.
    The residence breaks the usual clearance slope beside a runway, so an airfield specialist must accept or reject it.
-4. **Nobody can stay aboard for a launch.** The 930 m gap allows about 107 t TNT equivalent, or 766 t of liquid
-   oxygen and hydrogen, under the US launch-site tables (14 CFR 420 App. E), with no margin left over. The residence is
-   glass-walled, and a rocket that fails after lift-off could fall anywhere on the ship. Everyone leaves before fuelling
-   and the launch is run remotely from another vessel. A pad explosion could still take out the stern, propulsion and
-   steering. A separate uncrewed launch barge would protect the ship as well.
+4. **Launches happen from a separate barge.** It is 160 x 90 m, displaces about 66,000 t, is uncrewed, and carries the pad and
+   all rocket propellant; none is stored on the yacht. A 766 t oxygen/hydrogen vehicle counts as about 107 t TNT under
+   the US launch-site tables (14 CFR 420 App. E), which set 930 m to the public and 1,121 m to people in the open. The
+   yacht stands off at least 5 km from the start of fuelling until the rocket has gone or been drained. That covers an explosion on
+   the pad, not a rocket that strays in flight: a flight-safety analysis must set the real distance and direction.
 5. **The structure does not fill the displacement.** About 2.3 million t is left for fit-out, fuel and
    seawater ballast.
 6. **Rolling needs work.** Natural roll period is about 12 s, close to common waves. Tuned tanks or a different
@@ -58,7 +59,7 @@ ITTC-57 friction, 15% form factor, 68% propulsive efficiency, 60 MW hotel load, 
 with constant added mass, head seas, regular waves up to 15 m high; HT36 steel at 243 MPa allowable; lift-off at
 145 kn; centre of gravity 32 m above the keel.
 
-Not yet covered: rocket fuel storage and venting, fire zones, flooding, residence-induced turbulence over the runway, launch licensing and airspace, port access (no
+Not yet covered: barge station-keeping, how it is fuelled, fire zones, flooding, residence-induced turbulence over the runway, launch licensing and airspace, port access (no
 existing dock or canal fits), evacuation, cost.
 
 ## Sources

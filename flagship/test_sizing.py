@@ -24,3 +24,8 @@ def test_layout_is_on_deck_and_clear():
     assert p.RUNWAY_Y + p.RUNWAY_W / 2 < p.B_DECK / 2
     assert p.HOUSE_Y0 > -p.B_DECK / 2 and p.HOUSE_X1 < p.HELI_X < p.LOA
     assert s.runway()["wingtip_to_house_m"] > 60
+
+def test_standoff_exceeds_regulatory_distances():
+    r = s.barge()
+    assert abs(r["TNT_eq_t"] - 107.2) < 0.5
+    assert r["standoff_over_open_air"] > 4 and r["GM_m"] > 0

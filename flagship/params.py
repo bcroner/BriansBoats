@@ -25,7 +25,10 @@ G700_BFL = 1827.0     # m, balanced field length: sea level, ISA, max takeoff we
 G700_LDG = 960.0      # m, landing distance: sea level, ISA, max landing weight
 G700_SPAN = 31.39     # m
 V_LOF_KN = 145.0      # assumed lift-off speed at max takeoff weight
-PAD_X, PAD_Y = 110.0, -70.0          # launch pad
+# Launch barge: separate, uncrewed, self-propelled. Carries the pad and all rocket propellant.
+BARGE_L, BARGE_B, BARGE_D, BARGE_T, BARGE_CB = 160.0, 90.0, 12.0, 5.0, 0.90
+PROPELLANT_T = 766.0      # t LOX/LH2, vehicle class carried over from the on-deck pad study
+STANDOFF_M = 5000.0       # m, minimum yacht-to-barge distance from start of fuelling, assumed
 HOUSE_X0, HOUSE_X1 = 1040.0, 1700.0  # superstructure
 HOUSE_Y0, HOUSE_Y1 = -130.0, -10.0
 HELI_X, HELI_Y = 1830.0, -70.0

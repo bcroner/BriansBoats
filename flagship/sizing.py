@@ -107,16 +107,21 @@ def runway():
     return dict(rows=rows, takeoff_available_m=avail, min_wind_over_deck_kn=max(0.0, min_wind),
                 landing_available_m=avail - p.LANDING_SETBACK, wingtip_to_house_m=clear)
 
-def blast():
-    """14 CFR 420 App. E: public-area distance vs net explosive weight (NEW), and LOX/LH2 equivalence
-    (larger of 14% and 8 W^(2/3) lb). Separate, larger distance for people in the open (420.69)."""
+def barge():
+    """14 CFR 420 App. E distances for a fully fuelled vehicle on the barge, against the yacht's standoff."""
     ft = 0.3048; lb = 0.45359237
-    d = (p.HOUSE_X0 - p.PAD_X) / ft
-    new = d**3 / 64000 if d <= 1857 else 0.2162 * d**1.7331 if d <= 3150 else d**3 / 125000
-    prop = min(new / 0.14, (new / 8) ** 1.5)
-    open_ft = 389 * math.log(new) - 1133.9
-    return dict(pad_to_house_m=d * ft, max_TNT_eq_t=new * lb / 1000, max_LOX_LH2_t=prop * lb / 1000,
-                open_air_distance_m=open_ft * ft, open_decks_clear_aft_of_x_m=p.PAD_X + open_ft * ft)
+    w = p.PROPELLANT_T * 1000 / lb
+    new = max(0.14 * w, 8 * w ** (2 / 3))
+    if new <= 30000: d = 1250.0
+    elif new <= 100000: d = 40 * new ** (1 / 3)
+    elif new <= 250000: d = 2.42 * new**0.577
+    else: d = 50 * new ** (1 / 3)
+    open_air = 389 * math.log(new) - 1133.9
+    vol = p.BARGE_L * p.BARGE_B * p.BARGE_T * p.BARGE_CB
+    gm = p.BARGE_T / 2 + p.BARGE_L * p.BARGE_B**3 / 12 * 0.9 / vol - 20.0   # 20 m centre of gravity, assumed
+    return dict(displacement_t=p.RHO * vol / 1000, GM_m=gm, TNT_eq_t=new * lb / 1000,
+                public_distance_m=d * ft, open_air_distance_m=open_air * ft, standoff_m=p.STANDOFF_M,
+                standoff_over_open_air=p.STANDOFF_M / (open_air * ft))
 
 def energy():
     s = power(p.V_SERVICE_KN)["shaft_MW"]; x = power(p.V_MAX_KN)["shaft_MW"]
@@ -133,7 +138,7 @@ def steel():
 
 def main():
     r = dict(hydrostatics=hydrostatics(), power=[power(v) for v in (10, 15, 20, 25)], structure=structure(),
-             runway=runway(), blast=blast(), energy=energy(), steel=steel())
+             runway=runway(), barge=barge(), energy=energy(), steel=steel())
     f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results.json")
     json.dump(r, open(f, "w"), indent=1, default=float); print(json.dumps(r, indent=1, default=float))
 if __name__ == "__main__":
