@@ -46,7 +46,8 @@ Only one of runway and helipad operates at a time, and neither during a launch. 
 4. **Launches happen from a separate barge.** It is 160 x 90 m, displaces about 66,000 t, is uncrewed, and carries the pad and
    all rocket propellant; none is stored on the yacht. A 766 t oxygen/hydrogen vehicle counts as about 107 t TNT under
    the US launch-site tables (14 CFR 420 App. E), which set 930 m to the public and 1,121 m to people in the open. The
-   yacht stands off at least 5 km from the start of fuelling until the rocket has gone or been drained. That covers an explosion on
+   yacht stands off at least 5 km from the start of fuelling until the rocket has gone or been drained, so the barge is
+   fuelled from a supply vessel only once it is on station. That covers an explosion on
    the pad, not a rocket that strays in flight: a flight-safety analysis must set the real distance and direction.
 5. **The structure does not fill the displacement.** About 2.3 million t is left for fit-out, fuel and
    seawater ballast.
