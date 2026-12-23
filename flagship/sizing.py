@@ -100,9 +100,12 @@ def runway():
     def field(d, wind_kn): return d * ((p.V_LOF_KN - wind_kn) / p.V_LOF_KN) ** 2
     rows = [dict(wind_over_deck_kn=w, takeoff_m=field(p.G700_BFL, w),
                  takeoff_half_credit_m=field(p.G700_BFL, w / 2),
-                 margin_half_credit_m=p.RUNWAY_L - field(p.G700_BFL, w / 2)) for w in (0, 10, 15, 20, 25, 30)]
+                 margin_half_credit_m=p.RUNWAY_L - p.ARRESTOR_L - field(p.G700_BFL, w / 2)) for w in (0, 10, 15, 20, 25, 30)]
     clear = p.RUNWAY_Y - p.HOUSE_Y1 - p.G700_SPAN / 2
-    return dict(rows=rows, wingtip_to_house_m=clear)
+    avail = p.RUNWAY_L - p.ARRESTOR_L
+    min_wind = 2 * p.V_LOF_KN * (1 - math.sqrt(avail / p.G700_BFL))
+    return dict(rows=rows, takeoff_available_m=avail, min_wind_over_deck_kn=max(0.0, min_wind),
+                landing_available_m=avail - p.LANDING_SETBACK, wingtip_to_house_m=clear)
 
 def blast():
     """14 CFR 420 App. E: public-area distance vs net explosive weight (NEW), and LOX/LH2 equivalence

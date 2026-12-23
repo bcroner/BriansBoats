@@ -27,7 +27,7 @@ class society or flag state, and nothing here is fit to build from.
 - **Helipad**, starboard bow.
 - **Below deck:** hangar, stern marina, machinery, LNG, water ballast.
 
-Only one of runway, pad and helipad operates at a time.
+Only one of runway, pad and helipad operates at a time. The 3D model is the reference for later detail.
 
 ## What the numbers say
 
@@ -37,12 +37,15 @@ Only one of runway, pad and helipad operates at a time.
 2. **Hull flexing is the biggest open risk.** The two-node bending period is about 18 s, inside the range of ocean
    swell. Peak wave stress is 50% of the allowable at 15% damping, 77% at 8% and **109% (fails) at 5%**. Damping is
    an assumption. Still-water bending, fatigue, slamming, torsion and transverse bending are not included.
-3. **Runway margin is thin in still air** (113 m) and there is no room for a normal end safety area. Making
-   15 kn into still air gives about 300 m of margin, counting only half the wind. An arresting system is needed at both ends.
-4. **The pad has a propellant limit.** The 930 m gap allows about 107 t TNT equivalent, or 766 t of
-   liquid oxygen and hydrogen, under the US launch-site tables (14 CFR 420 App. E). People in the open need 1,121 m,
-   so open decks aft of x = 1,231 m are cleared for a launch. This does not protect the ship itself: a pad
-   explosion would still wreck the stern.
+3. **The runway needs wind over the deck.** Flights run stern to bow only. A 120 m arrestor bed takes the bow end
+   of the paving, leaving 1,820 m for takeoff against the 1,827 m a fully loaded G700 needs in still air. At 15 kn of
+   ship speed the margin is about 177 m, counting only half the wind. Landings start 120 m in from the stern.
+   The residence breaks the usual clearance slope beside a runway, so an airfield specialist must accept or reject it.
+4. **Nobody can stay aboard for a launch.** The 930 m gap allows about 107 t TNT equivalent, or 766 t of liquid
+   oxygen and hydrogen, under the US launch-site tables (14 CFR 420 App. E), with no margin left over. The residence is
+   glass-walled, and a rocket that fails after lift-off could fall anywhere on the ship. Everyone leaves before fuelling
+   and the launch is run remotely from another vessel. A pad explosion could still take out the stern, propulsion and
+   steering. A separate uncrewed launch barge would protect the ship as well.
 5. **The structure does not fill the displacement.** About 2.3 million t is left for fit-out, fuel and
    seawater ballast.
 6. **Rolling needs work.** Natural roll period is about 12 s, close to common waves. Tuned tanks or a different
@@ -54,7 +57,7 @@ ITTC-57 friction, 15% form factor, 68% propulsive efficiency, 60 MW hotel load, 
 with constant added mass, head seas, regular waves up to 15 m high; HT36 steel at 243 MPa allowable; lift-off at
 145 kn; centre of gravity 32 m above the keel.
 
-Not yet covered: residence-induced turbulence over the runway, launch licensing and airspace, port access (no
+Not yet covered: rocket fuel storage and venting, fire zones, flooding, residence-induced turbulence over the runway, launch licensing and airspace, port access (no
 existing dock or canal fits), evacuation, cost.
 
 ## Sources

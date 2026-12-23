@@ -18,6 +18,8 @@ SIGMA_ALLOW = 175e6 / 0.72   # Pa, HT36 hull-girder limit (IACS UR S11 form, k =
 
 # Flight deck
 RUNWAY_L, RUNWAY_W = 1940.0, 45.0
+ARRESTOR_L = 120.0    # m, crushable bed in the bow end of the paving; flights run stern to bow only
+LANDING_SETBACK = 120.0  # m, landing threshold forward of the stern end of the paving
 RUNWAY_Y = 85.0       # m, runway centreline to port of ship centreline
 G700_BFL = 1827.0     # m, balanced field length: sea level, ISA, max takeoff weight, still air
 G700_LDG = 960.0      # m, landing distance: sea level, ISA, max landing weight

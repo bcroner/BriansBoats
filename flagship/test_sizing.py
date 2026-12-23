@@ -15,8 +15,10 @@ def test_grid_converged():
     a, b = (s.hull_wave_response([275.0], n=n)[0, 0] for n in (801, 1601))
     assert abs(a / b - 1) < 0.01
 
-def test_runway_fits_still_air():
-    assert p.RUNWAY_L > p.G700_BFL and p.RUNWAY_L < p.LOA
+def test_runway_fits_with_modest_wind_and_arrestor():
+    r = s.runway()
+    assert r["min_wind_over_deck_kn"] < 5 and r["landing_available_m"] > 1.5 * p.G700_LDG
+    assert p.RUNWAY_L < p.LOA
 
 def test_layout_is_on_deck_and_clear():
     assert p.RUNWAY_Y + p.RUNWAY_W / 2 < p.B_DECK / 2
