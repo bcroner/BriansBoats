@@ -13,7 +13,7 @@ class society or flag state, and nothing here is fit to build from.
 | Length overall / waterline | 2,000 m / 1,960 m |
 | Beam, deck / waterline | 280 m / 180 m |
 | Draught / depth to flight deck | 14 m / 55 m |
-| Displacement | 4.15 million t (Prelude FLNG, among the largest vessels built: about 0.6 million t) |
+| Displacement | 4.15 million t; the 3D hull form as drawn gives 4.38 million t, not yet reconciled (Prelude FLNG, among the largest vessels built: about 0.6 million t) |
 | Steel, rough | 1.9 million t (longitudinal steel x 2.2, assumed) |
 | Speed, service / maximum | 15 kn / 20 kn |
 | Shaft power at 15 / 20 kn | 207 MW / 477 MW |
@@ -40,6 +40,7 @@ Only one of runway, pad and helipad operates at a time. The 3D model is the refe
 3. **The runway needs wind over the deck.** Flights run stern to bow only. A 120 m arrestor bed takes the bow end
    of the paving, leaving 1,820 m for takeoff against the 1,827 m a fully loaded G700 needs in still air. At 15 kn of
    ship speed the margin is about 177 m, counting only half the wind. Landings start 120 m in from the stern.
+   The arrestor bed's stopping distance has not been calculated.
    The residence breaks the usual clearance slope beside a runway, so an airfield specialist must accept or reject it.
 4. **Nobody can stay aboard for a launch.** The 930 m gap allows about 107 t TNT equivalent, or 766 t of liquid
    oxygen and hydrogen, under the US launch-site tables (14 CFR 420 App. E), with no margin left over. The residence is

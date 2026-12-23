@@ -10,13 +10,15 @@ a.add_patch(Polygon([(0, -h), (1800, -h), (2000, 20), (2000, h), (0, h)], fc="#e
 a.add_patch(Polygon([(20, -w), (1700, -w), (1980, 0), (1700, w), (20, w)], fill=False, ec="#2b6ca3", ls="--"))
 x0 = (p.LOA - p.RUNWAY_L) / 2
 a.add_patch(R((x0, p.RUNWAY_Y - p.RUNWAY_W / 2), p.RUNWAY_L, p.RUNWAY_W, fc="#555"))
-a.plot([x0 + 40, x0 + p.RUNWAY_L - 40], [p.RUNWAY_Y] * 2, "w--", lw=1)
+a.add_patch(R((x0 + p.RUNWAY_L - p.ARRESTOR_L, p.RUNWAY_Y - p.RUNWAY_W / 2), p.ARRESTOR_L, p.RUNWAY_W, fc="#e0b040", ec="#333"))
+a.annotate("Arrestor bed", (x0 + p.RUNWAY_L - 60, p.RUNWAY_Y), color="k", ha="center", va="center", fontsize=9)
+a.plot([x0 + 40, x0 + p.RUNWAY_L - p.ARRESTOR_L - 20], [p.RUNWAY_Y] * 2, "w--", lw=1)
 a.add_patch(R((p.HOUSE_X0, p.HOUSE_Y0), p.HOUSE_X1 - p.HOUSE_X0, p.HOUSE_Y1 - p.HOUSE_Y0, fc="white", ec="#333"))
 a.add_patch(Circle((p.PAD_X, p.PAD_Y), 40, fc="#c9c9c9", ec="#333"))
 a.add_patch(Circle((p.HELI_X, p.HELI_Y), 20, fc="#8fb996", ec="#333"))
 for i in range(1, p.N_MODULES):
     a.axvline(p.LOA * i / p.N_MODULES, color="#b33", lw=1.4, ls=":")
-for x, y, t, c in [(700, p.RUNWAY_Y, "Runway 1,940 x 45 m", "w"), ((p.HOUSE_X0 + p.HOUSE_X1) / 2, -70, "Residence and guest terraces", "k"),
+for x, y, t, c in [(700, p.RUNWAY_Y, "Runway 1,940 x 45 m, one-way toward the bow", "w"), ((p.HOUSE_X0 + p.HOUSE_X1) / 2, -70, "Residence and guest terraces", "k"),
                    (p.PAD_X + 50, p.PAD_Y, "Launch pad", "k"), (600, -70, "Clear deck: 930 m pad to residence", "k")]:
     a.text(x, y, t, color=c, va="center", bbox=dict(fc="#555", ec="none", pad=3) if c == "w" else None, ha="left" if t == "Launch pad" else "center", fontsize=12)
 a.text(p.HELI_X, p.HELI_Y + 30, "Helipad", ha="center", fontsize=12)
